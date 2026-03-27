@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabir Dhand — Brand & Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --gold: #b8975a;
+    --gold-light: #d4b483;
+    --muted: #7a7060;
+    --rule: #d6cfc0;
+    --white: #faf8f4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── MASTHEAD ── */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 3rem 5vw;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 80vh;
+    background: radial-gradient(ellipse at center, rgba(184,151,90,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+
+  .hero {
+    align-self: center;
+    padding: 4rem 0 2rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.55s;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.75s;
+  }
+
+  .hero-summary {
+    max-width: 540px;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: #a09a8e;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1.2rem; margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.05s;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-ghost {
+    border: 1px solid rgba(184,151,90,0.4);
+    color: var(--gold);
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(184,151,90,0.08); }
+
+  .hero-scroll {
+    align-self: end;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+  .hero-scroll span { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .scroll-line { width: 60px; height: 1px; background: linear-gradient(to right, var(--gold), transparent); }
+
+  /* ── SECTION STRUCTURE ── */
+  section { padding: 7rem 5vw; }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  .section-rule { height: 1px; background: rgba(184,151,90,0.25); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── METRICS ── */
+  #metrics { background: rgba(184,151,90,0.04); border-top: 1px solid rgba(184,151,90,0.15); border-bottom: 1px solid rgba(184,151,90,0.15); padding: 5rem 5vw; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+  }
+
+  .metric {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid rgba(184,151,90,0.15);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .metric:last-child { border-right: none; }
+  .metric:hover { background: rgba(184,151,90,0.05); }
+
+  .metric-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid rgba(184,151,90,0.12);
+    transition: background 0.3s;
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5vw;
+    top: 0; bottom: 0;
+    width: 0;
+    background: rgba(184,151,90,0.05);
+    transition: width 0.5s ease;
+    z-index: -1;
+  }
+  .exp-item:hover::before { width: calc(100% + 10vw); }
+
+  .exp-meta { padding-top: 0.25rem; }
+
+  .exp-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .exp-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-top: 0.4rem;
+    color: var(--paper);
+  }
+
+  .exp-role {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .exp-body {}
+
+  .exp-sector {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,151,90,0.35);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #a09a8e;
+    padding-left: 1.2rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  .exp-highlight {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-left: 2px solid var(--gold);
+    background: rgba(184,151,90,0.06);
+    font-size: 0.82rem;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); color: var(--ink); }
+  #skills .section-title { color: var(--ink); }
+  #skills .section-num { color: var(--gold); }
+  #skills .section-rule { background: rgba(0,0,0,0.12); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: #eee8dd;
+    padding: 2rem 2rem;
+    transition: background 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .skill-card:hover { background: var(--gold); transform: translateY(-4px); }
+  .skill-card:hover .skill-name { color: var(--ink); }
+  .skill-card:hover .skill-icon { opacity: 1; color: var(--ink); }
+  .skill-card:hover .skill-desc { color: rgba(0,0,0,0.6); }
+
+  .skill-icon {
+    font-size: 1.4rem;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+  }
+
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    transition: color 0.3s;
+  }
+
+  .skill-desc {
+    font-size: 0.78rem;
+    color: #7a7060;
+    margin-top: 0.4rem;
+    line-height: 1.6;
+    transition: color 0.3s;
+  }
+
+  /* ── CAMPAIGNS ── */
+  .campaigns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .campaign-card {
+    border: 1px solid rgba(184,151,90,0.2);
+    padding: 2rem;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .campaign-card:hover { border-color: var(--gold); background: rgba(184,151,90,0.04); }
+
+  .campaign-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--paper);
+  }
+
+  .campaign-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.3rem;
+  }
+
+  .campaign-desc {
+    font-size: 0.85rem;
+    color: #a09a8e;
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+
+  .campaign-outcome {
+    margin-top: 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: #080808; text-align: center; padding: 8rem 5vw; }
+
+  .contact-pre {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .contact-headline em { font-style: italic; color: var(--gold); }
+
+  .contact-details {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .contact-item-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact-item a, .contact-item span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--paper);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item a:hover { color: var(--gold); }
+
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(184,151,90,0.1);
+    padding: 1.5rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer span { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-meta { display: flex; flex-direction: column; }
+    nav ul { display: none; }
+    .metric { border-right: none; border-bottom: 1px solid rgba(184,151,90,0.15); }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ HEADER ═══════════════════════════ -->
+<header>
+  <nav>
+    <div class="nav-logo">KD</div>
+    <ul>
+      <li><a href="#experience">Work</a></li>
+      <li><a href="#campaigns">Campaigns</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <p class="hero-eyebrow">Brand &amp; Digital Marketing · Dubai, UAE</p>
+    <h1 class="hero-name">Kabir<br><em>Dhand</em></h1>
+    <p class="hero-title">Brand strategy. Digital growth. Commercial impact.</p>
+    <p class="hero-summary">5 years building and scaling brands across health tech, financial services, luxury, and consumer sectors — from Ultrahuman's global influencer ecosystem to American Express's HNI engagement programme.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════ METRICS ═══════════════════════════ -->
+<section id="metrics">
+  <div class="metrics-grid">
+    <div class="metric reveal">
+      <div class="metric-num">$2.3M</div>
+      <div class="metric-label">Revenue Growth<br>at Livspace</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">3.2×</div>
+      <div class="metric-label">Marketing ROI<br>Improvement</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">$450K+</div>
+      <div class="metric-label">Revenue via HNI<br>Engagement at Amex</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">4×</div>
+      <div class="metric-label">Quarterly Award<br>Winner — Livspace</div>
+    </div>
+    <div class="metric reveal">
+      <div class="metric-num">5 yrs</div>
+      <div class="metric-label">Cross-sector Brand<br>Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ EXPERIENCE ═══════════════════════ -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <div class="section-rule"></div>
+  </div>
+  <h2 class="section-title reveal">Experience &<br><em>Impact</em></h2>
+
+  <div class="exp-list" style="margin-top: 3rem;">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">2024 – 2025</div>
+        <div class="exp-company">Ultrahuman</div>
+        <div class="exp-role">Brand & Marketing Specialist</div>
+      </div>
+      <div class="exp-body">
+        <span class="exp-sector">Health Tech · Global</span>
+        <ul class="exp-bullets">
+          <li>Led the Ring AIR influencer & creator marketing programme across fitness creators, biohackers, and athlete partners globally, maintaining consistent brand voice and product storytelling.</li>
+          <li>Spearheaded brand communications for the Power Plugs App Store, including the world's first AFib Detection Technology on a smart ring — positioning Ultrahuman at the intersection of health tech and premium lifestyle.</li>
+          <li>Owned end-to-end content strategy across Instagram, YouTube, LinkedIn, X, and Facebook; built content calendars aligned with product drops, campaign launches, and seasonal moments.</li>
+        </ul>
+        <div class="exp-highlight">Positioned a challenger health-tech brand as a premium lifestyle icon through creator-led storytelling.</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">2022 – 2024</div>
+        <div class="exp-company">Livspace</div>
+        <div class="exp-role">Brand Marketing Associate</div>
+      </div>
+      <div class="exp-body">
+        <span class="exp-sector">Interior Design · India / SEA</span>
+        <ul class="exp-bullets">
+          <li>Drove $2.3M revenue growth through strategic brand pitches promoting Livspace's Brand Transformation offering across branding, retail, and digital design verticals.</li>
+          <li>Achieved 3.2× marketing ROI improvement by building pitch intelligence packs and strategic POVs that unlocked new client opportunities.</li>
+          <li>Collaborated with cross-functional teams in Malaysia and Singapore on large-scale pitches and brand projects.</li>
+          <li>Led influencer and creator content strategies aligned with campaign goals; delivered key tentpole campaigns including IPL 2022 and ICC World Cup 2023.</li>
+        </ul>
+        <div class="exp-highlight">Key Campaigns: #LivspaceYourSpace (6 metros) · "Love the Way You Liv" ft. Virat Kohli & Anushka Sharma (IPL 2022) · ICC World Cup 2023</div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">2021 – 2022</div>
+        <div class="exp-company">Airblack</div>
+        <div class="exp-role">Marketing Executive</div>
+      </div>
+      <div class="exp-body">
+        <span class="exp-sector">Ed-Tech · India &amp; UAE</span>
+        <ul class="exp-bullets">
+          <li>Led influencer and creator partnerships with top makeup artists, beauty educators, and digital creators to drive course enrolments across India and UAE.</li>
+          <li>Managed go-to-market campaigns for new course launches and category expansions.</li>
+          <li>Built and executed social media strategy across Instagram and YouTube, growing organic reach within the beauty creator community.</li>
+          <li>Contributed to Pre-Series B fundraise brand communications and narrative as the platform expanded from beauty into new skilling verticals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">2019 – 2020</div>
+        <div class="exp-company">American Express</div>
+        <div class="exp-role">Brand & Community Marketing</div>
+      </div>
+      <div class="exp-body">
+        <span class="exp-sector">Financial Services · Premium</span>
+        <ul class="exp-bullets">
+          <li>Generated $450K+ revenue through HNI premium engagement programmes and targeted brand activations.</li>
+          <li>Managed all email and SMS campaign execution, asset creation, stakeholder sign-off, and reporting.</li>
+          <li>Liaised with franchise and outer-market managers on marketing collateral distribution, ensuring full brand standards compliance across all active markets.</li>
+          <li>Managed influencer marketing initiatives, collaborations, and the end-to-end gifting process across active markets.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CAMPAIGNS ════════════════════════ -->
+<section id="campaigns" style="background: #0a0a0a;">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <div class="section-rule"></div>
+  </div>
+  <h2 class="section-title reveal">Notable<br><em>Campaigns</em></h2>
+
+  <div class="campaigns-grid" style="margin-top: 3rem;">
+    <div class="campaign-card reveal">
+      <div class="campaign-brand">Love the Way You Liv</div>
+      <div class="campaign-tag">Livspace · IPL 2022</div>
+      <div class="campaign-desc">Celebrity-anchored brand campaign featuring Virat Kohli & Anushka Sharma during IPL 2022. Elevated Livspace's brand salience in premium home design across India's most-watched sporting property.</div>
+      <div class="campaign-outcome">National premium positioning at scale</div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-brand">#LivspaceYourSpace</div>
+      <div class="campaign-tag">Livspace · 6 Metros</div>
+      <div class="campaign-desc">Multi-city integrated brand campaign deployed across 6 major Indian metros. Unified brand voice across digital, OOH, and influencer channels with consistent creative storytelling.</div>
+      <div class="campaign-outcome">Multi-market brand cohesion</div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-brand">ICC World Cup 2023</div>
+      <div class="campaign-tag">Livspace · Season 2</div>
+      <div class="campaign-desc">Leveraged cricket's largest global stage to amplify Livspace's brand presence through creator-led content and integrated campaign execution around the ICC World Cup 2023.</div>
+      <div class="campaign-outcome">Creator-led tentpole activation</div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-brand">AFib Detection Launch</div>
+      <div class="campaign-tag">Ultrahuman · Global</div>
+      <div class="campaign-desc">Led communications strategy for the world's first AFib Detection Technology on a smart ring. Crafted product storytelling that bridged clinical credibility with premium lifestyle positioning.</div>
+      <div class="campaign-outcome">Global health-tech brand milestone</div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-brand">Ring AIR Influencer</div>
+      <div class="campaign-tag">Ultrahuman · Global</div>
+      <div class="campaign-desc">Built and managed the global creator programme for Ring AIR across fitness, biohacking, and athlete communities. Sustained brand voice at scale across diverse creator verticals.</div>
+      <div class="campaign-outcome">Global creator ecosystem built</div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-brand">HNI Premium Engagement</div>
+      <div class="campaign-tag">American Express</div>
+      <div class="campaign-desc">Designed and delivered exclusive engagement touchpoints for high-net-worth American Express cardholders, generating $450K+ in incremental revenue through curated brand experiences.</div>
+      <div class="campaign-outcome">$450K+ revenue delivered</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ SKILLS ═══════════════════════════ -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <div class="section-rule"></div>
+  </div>
+  <h2 class="section-title reveal">Core<br><em>Capabilities</em></h2>
+
+  <div class="skills-grid" style="margin-top: 3rem;">
+    <div class="skill-card reveal">
+      <div class="skill-icon">◈</div>
+      <div class="skill-name">Brand Strategy</div>
+      <div class="skill-desc">Brand positioning, architecture, and long-term narrative development across consumer and premium sectors.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">◉</div>
+      <div class="skill-name">Influencer & Creator Marketing</div>
+      <div class="skill-desc">Full-funnel programme management across beauty, fitness, lifestyle, and tech creator verticals. India, UAE, and global markets.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">◇</div>
+      <div class="skill-name">Digital & Performance Marketing</div>
+      <div class="skill-desc">Multi-channel content strategy across Instagram, YouTube, LinkedIn, X, and email. Campaign execution and ROI reporting.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">▲</div>
+      <div class="skill-name">Luxury Brand Management</div>
+      <div class="skill-desc">Premium segment marketing for HNI audiences, ensuring brand integrity across all touchpoints and markets.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">◎</div>
+      <div class="skill-name">Go-to-Market Execution</div>
+      <div class="skill-desc">End-to-end campaign management from concept to launch, including product releases, seasonal moments, and tentpole events.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⬡</div>
+      <div class="skill-name">Brand Storytelling</div>
+      <div class="skill-desc">Translating complex product features and brand values into compelling narratives that resonate with target audiences.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CONTACT ══════════════════════════ -->
+<section id="contact">
+  <p class="contact-pre reveal">Open to Opportunities</p>
+  <h2 class="contact-headline reveal">Let's build<br>something <em>great</em></h2>
+
+  <div class="contact-details">
+    <div class="contact-item reveal">
+      <span class="contact-item-label">Email</span>
+      <a href="mailto:kabirdhand@gmail.com">kabirdhand@gmail.com</a>
+    </div>
+    <div class="contact-item reveal">
+      <span class="contact-item-label">Phone</span>
+      <a href="tel:+971544029818">+971 54 402 9818</a>
+    </div>
+    <div class="contact-item reveal">
+      <span class="contact-item-label">LinkedIn</span>
+      <a href="https://linkedin.com/in/kabir-dhand" target="_blank">kabir-dhand</a>
+    </div>
+    <div class="contact-item reveal">
+      <span class="contact-item-label">Location</span>
+      <span>Dubai, UAE</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Kabir Dhand</span>
+  <span>Brand & Digital Marketing Professional</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
